@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Farmacia Kuyen: Siempre te acompaña.">
+  <title>Farmacia Kuyen | Siempre contigo</title>
+
+  <!-- Bootstrap-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --tinta: #12263a;
+      --junco: #3f6b4a;
+      --sol: #e6b422;
+      --niebla: #eef3f4;
+      --agua: #cfe0e4;
+      --bs-body-font-family: "Source Sans 3", system-ui, sans-serif;
+      --bs-body-color: #1d2b36;
+      --bs-body-bg: var(--niebla);
+      --bs-link-color: var(--junco);
+    }
+
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 4.5rem; }
+
+    h1, h2, h3, h4, .navbar-brand { font-family: "Bitter", Georgia, serif; }
+    p { max-width: 68ch; }
+
+    /* Menú */
+    .navbar { background: var(--tinta); }
+    .navbar-brand { color: #fff; font-weight: 800; letter-spacing: .2px; }
+    .navbar-brand:hover { color: var(--sol); }
+    .navbar .nav-link { color: #d9e4ea; }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active { color: var(--sol); }
+
+    /* Portada */
+    .portada {
+      background:
+        linear-gradient(180deg, rgba(18,38,58,.92), rgba(18,38,58,.78)),
+        repeating-linear-gradient(90deg, #1b3a52 0 2px, transparent 2px 38px);
+      color: #fff;
+      padding: 6rem 0 5rem;
+    }
+    .portada h1 { font-weight: 800; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; }
+    .portada .lead { color: #d9e4ea; }
+    .btn-sol { background: var(--sol); color: var(--tinta); font-weight: 600; border: 0; }
+    .btn-sol:hover, .btn-sol:focus-visible { background: #f2c63d; color: var(--tinta); }
+    .dato-portada { border-left: 4px solid var(--sol); padding-left: 1rem; }
+    .dato-portada strong { font-family: "Bitter", serif; font-size: 2rem; display: block; line-height: 1; }
+
+    /* Secciones */
+    .seccion { padding: 4.5rem 0; }
+    .seccion-alt { background: #fff; }
+    .titulo-seccion { font-weight: 800; color: var(--tinta); margin-bottom: .5rem; }
+
+    /*Medicamentos*/
+    .especie { border: 0; border-top: 6px solid var(--junco); border-radius: .25rem; box-shadow: none; background: #fff; }
+    .especie:nth-child(2) { border-top-color: var(--sol); }
+    .especie .nombre-cientifico { font-style: italic; color: #5b6b76; }
+    .card-img-top { height: 200px; object-fit: cover; border-radius: .25rem .25rem 0 0; background: var(--agua); }
+
+    /* Categorías */
+    .tabla-lugares th { color: var(--tinta); font-family: "Bitter", serif; }
+    aside.nota { background: var(--tinta); color: #fff; border-radius: .25rem; padding: 1.5rem; }
+    aside.nota h3 { color: var(--sol); }
+
+    /* Acordeón */
+    .accordion { --bs-accordion-active-bg: var(--agua); --bs-accordion-active-color: var(--tinta); --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(63,107,74,.35); }
+
+    /* Pie de página */
+    footer { background: var(--tinta); color: #c3d1da; }
+    footer a { color: #fff; }
+    footer a:hover { color: var(--sol); }
+
+    /* Icono SVG */
+    .icono { width: 1.1em; height: 1.1em; fill: currentColor; vertical-align: -.17em; flex-shrink: 0; }
+    .bi-capsule-pill { vertical-align: -.1em; }
+
+    /* Cuidados*/
+    .seccion-oscura { background: var(--tinta); color: #d9e4ea; }
+    .seccion-oscura .titulo-seccion { color: #fff; }
+    #carrusel-productos .carousel-item img { height: 420px; object-fit: cover; background: var(--agua); }
+    #carrusel-productos .carousel-caption { background: rgba(18,38,58,.8); border-radius: .25rem; padding: .75rem 1rem; bottom: 1.5rem; }
+    #carrusel-productos .carousel-caption h3 { font-size: 1.25rem; margin: 0; }
+    #carrusel-productos .carousel-caption p { margin: .25rem auto 0; }
+    @media (max-width: 575.98px) { #carrusel-productos .carousel-item img { height: 300px; } }
+
+    :focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#menu-principal" data-bs-offset="80" tabindex="0">
+
+  <!-- Icono SVG-->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 16 16">
+      <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 16 16">
+      <rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="7.2" y="7" width="1.6" height="5" rx=".6"/>
+      <circle cx="8" cy="4.8" r="1"/>
+    </symbol>
+    <symbol id="i-aviso" viewBox="0 0 16 16">
+      <path d="M8 1.6l6.8 12H1.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="7.3" y="6" width="1.4" height="4" rx=".5"/>
+      <circle cx="8" cy="11.9" r=".8"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M4.8 8.2l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-error" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ENCABEZADO + MENÚ -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio-farmacia"><i class="bi bi-capsule-pill me-2" style="color:var(--sol)" aria-hidden="true"></i>Farmacia Kuyen</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+                aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#inicio-farmacia">Inicio</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Medicamentos</a>
+              <ul class="dropdown-menu dropdown-menu-dark">
+                <li><a class="dropdown-item" href="#categorias-medicamentos">Ver todos</a></li>  
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#ventalibre">Venta libre</a></li>
+                <li><a class="dropdown-item" href="#bajoreceta">Bajo Receta</a></li>
+                <li><a class="dropdown-item" href="#archivada">De control especial o archivada</a></li>
+                <li><a class="dropdown-item" href="#magistrales">Magistrales</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#galeria-productos">Cuidado Personal</a></li>
+            <li class="nav-item"><a class="nav-link" href="#productos-servicios">Productos y servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#uso-responsable">Consejos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto-farmacia">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INICIO -->
+    <section id="inicio-farmacia" class="portada">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <h1>Todo lo que necesitás para cuidar tu salud y la de tu familia</h1>
+            <p class="lead mt-4">
+              En Farmacia Kuyen encontrás medicamentos y productos para el cuidado personal. Te ofrecemos atención cercana para acompañarte en el cuidado de tu bienestar.
+            </p>
+            <a href="#categorias-medicamentos" class="btn btn-sol btn-lg mt-3 me-2"><i class="bi bi-capsule-pill me-2" aria-hidden="true"></i>Conocer nuestros productos</a>  <!-- Cambiar # a medicamentos -->
+            <a href="#uso-responsable" class="btn btn-outline-light btn-lg mt-3">Uso responsable</a>
+          </div>
+          <div class="col-lg-5">
+            <div class="row g-4">
+              <div class="col-6 col-lg-12">
+                <div class="dato-portada"><strong>Amplia variedad</strong>de medicamentos y productos farmacéuticos</div>
+              </div>
+              <div class="col-6 col-lg-12">
+                <div class="dato-portada"><strong>Venta libre</strong>con asesoramiento farmacéutico</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medicamentos -->  
+    <section id="categorias-medicamentos" class="seccion">
+      <div class="container">
+        <header class="mb-5">
+          <h2 class="titulo-seccion">Categorías de medicamentos</h2>
+          <p class="mb-0">Conocé las principales categorías disponibles en nuestra farmacia.</p>
+        </header>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+
+          <article class="col" id="ventalibre">
+            <div class="card especie h-100">
+              <img src="imagenes/ventalibre.jpeg" class="card-img-top" alt="Medicamentos y productos de farmacia">
+              <div class="card-body">
+                <h3 class="h5 card-title">Venta libre</h3>
+                <p class="nombre-cientifico mb-2">Para molestias frecuentes</p>
+                <p class="card-text">Productos de venta libre para distintas necesidades cotidianas. Consultá al personal farmacéutico cuál es el producto adecuado para vos.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="col" id="bajoreceta">
+            <div class="card especie h-100">
+              <img src="imagenes/bajoreceta.jpeg" class="card-img-top" alt="Medicamentos bajo receta">
+              <div class="card-body">
+                <h3 class="h5 card-title">Bajo Receta</h3>
+                <p class="nombre-cientifico mb-2">Con indicación médica</p>
+                <p class="card-text">Medicamentos que requieren receta médica. Su dispensación debe realizarse de acuerdo con la indicación del profesional de salud.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="col" id="archivada">
+            <div class="card especie h-100">
+              <img src="imagenes/archivada.jpeg" class="card-img-top" alt="Medicamentos de control especial">
+              <div class="card-body">
+                <h3 class="h5 card-title">De control especial o archivada</h3>
+                <p class="nombre-cientifico mb-2">Control especial</p>
+                <p class="card-text">Medicamentos sujetos a requisitos especiales de prescripción y dispensa. Consultá en la farmacia por las condiciones correspondientes.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="col" id="magistrales">
+            <div class="card especie h-100">
+              <img src="imagenes/magistrales.jpeg" class="card-img-top" alt="Preparaciones magistrales">
+              <div class="card-body">
+                <h3 class="h5 card-title">Magistrales</h3>
+                <p class="nombre-cientifico mb-2">Preparaciones magistrales</p>
+                <p class="card-text">Preparaciones elaboradas en la farmacia según una prescripción profesional y las necesidades particulares de cada paciente.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS NO MEDICAMENTOS -->
+    <section id="galeria-productos" class="seccion seccion-oscura">
+      <div class="container">
+        <header class="mb-4">
+          <h2 class="titulo-seccion">Cuidado personal y belleza</h2>
+          <p class="mb-0">Descubrí nuestra selección de productos para el cuidado diario y el bienestar.</p>
+        </header>
+
+        <div id="carrusel-productos" class="carousel slide" data-bs-ride="carousel" aria-label="Galería de productos de cuidado personal">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carrusel-productos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Foto de cremas corporales"></button>
+            <button type="button" data-bs-target="#carrusel-productos" data-bs-slide-to="1" aria-label="Foto de perfumes"></button>
+            <button type="button" data-bs-target="#carrusel-productos" data-bs-slide-to="2" aria-label="Foto de cuidado facial"></button>
+            <button type="button" data-bs-target="#carrusel-productos" data-bs-slide-to="3" aria-label="Foto de cuidado capilar"></button>
+          </div>
+
+          <div class="carousel-inner rounded">
+            <figure class="carousel-item active m-0">
+              <img src="imagenes/cremas-corporales.jpeg" class="d-block w-100" alt="Variedad de cremas corporales">
+              <figcaption class="carousel-caption d-block">
+                <h3>Cremas corporales</h3>
+                <p>Hidratación y cuidado para todos los días.</p>
+              </figcaption>
+            </figure>
+            <figure class="carousel-item m-0">
+              <img src="imagenes/perfumes.jpeg" class="d-block w-100" alt="Perfumes y fragancias">
+              <figcaption class="carousel-caption d-block">
+                <h3>Perfumes</h3>
+                <p>Fragancias para distintos gustos y ocasiones.</p>
+              </figcaption>
+            </figure>
+            <figure class="carousel-item m-0">
+              <img src="imagenes/cuidado-facial.jpeg" class="d-block w-100" alt="Productos para el cuidado facial">
+              <figcaption class="carousel-caption d-block">
+                <h3>Cuidado facial</h3>
+                <p>Limpieza, hidratación y cuidado de la piel.</p>
+              </figcaption>
+            </figure>
+            <figure class="carousel-item m-0">
+              <img src="imagenes/cuidado-capilar.jpeg" class="d-block w-100" alt="Productos para el cuidado del cabello">
+              <figcaption class="carousel-caption d-block">
+                <h3>Cuidado capilar</h3>
+                <p>Shampoo, acondicionadores y tratamientos para el cabello.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carrusel-productos" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Foto anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carrusel-productos" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Foto siguiente</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos-servicios" class="seccion seccion-alt">
+      <div class="container">
+        <header class="mb-5">
+          <h2 class="titulo-seccion">Productos y servicios</h2>
+          <p class="mb-0">Encontrá distintas opciones para acompañar el cuidado de tu salud y bienestar.</p>
+        </header>
+
+        <div class="alert alert-warning alert-dismissible fade show d-flex align-items-start gap-2" role="alert">
+          <svg class="icono mt-1" aria-hidden="true"><use href="#i-aviso"/></svg>
+          <div>La disponibilidad de productos puede variar. Consultanos para confirmar existencias y condiciones de dispensa.</div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar aviso"></button>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle tabla-lugares">
+                <caption class="visually-hidden">Productos y categorías disponibles en farmacia</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Producto o artículo</th>
+                    <th scope="col">Información</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><svg class="icono me-2" style="color:var(--junco)" aria-hidden="true"><use href="#i-pin"/></svg>Analgésicos</th>
+                    <td>Según necesidad y presentación</td>
+                    <td>Para aliviar dolores y molestias. Consultá antes de usar.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><svg class="icono me-2" style="color:var(--junco)" aria-hidden="true"><use href="#i-pin"/></svg>Vitaminas</th>
+                    <td>Distintas presentaciones</td>
+                    <td>Suplementos para complementar la alimentación cuando corresponda.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><svg class="icono me-2" style="color:var(--junco)" aria-hidden="true"><use href="#i-pin"/></svg>Primeros auxilios</th>
+                    <td>Botiquín básico</td>
+                    <td>Elementos para atender pequeñas curaciones y situaciones cotidianas.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="col-lg-4">
+            <div class="nota">
+              <h3 class="h5">Antes de comprar</h3>
+              <p class="mb-0">Consultá al personal farmacéutico ante cualquier duda. Algunos medicamentos requieren receta y otros tienen condiciones especiales de dispensa.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSEJOS -->
+    <section id="uso-responsable" class="seccion">
+      <div class="container">
+        <header class="mb-5">
+          <h2 class="titulo-seccion">Consejos de cuidado</h2>
+          <p class="mb-0">Recomendaciones para el uso responsable de medicamentos.</p>
+        </header>
+
+        <div class="row">
+          <div class="col-lg-9">
+            <div class="accordion" id="acordeon-consejos">
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#c1" aria-expanded="true" aria-controls="c1">
+                    Seguí la indicación profesional
+                  </button>
+                </h3>
+                <div id="c1" class="accordion-collapse collapse show" data-bs-parent="#acordeon-consejos">
+                  <div class="accordion-body">Usá los medicamentos según las indicaciones del médico o profesional de salud y respetá la dosis y duración indicadas.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c2" aria-expanded="false" aria-controls="c2">
+                    No te automediques
+                  </button>
+                </h3>
+                <div id="c2" class="accordion-collapse collapse" data-bs-parent="#acordeon-consejos">
+                  <div class="accordion-body">No tomes medicamentos por recomendación informal ni compartas los tuyos con otras personas. Consultá antes de iniciar un tratamiento.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c3" aria-expanded="false" aria-controls="c3">
+                    Revisá el envase
+                  </button>
+                </h3>
+                <div id="c3" class="accordion-collapse collapse" data-bs-parent="#acordeon-consejos">
+                  <div class="accordion-body">Leé el prospecto, verificá la fecha de vencimiento y conservá los medicamentos en las condiciones indicadas.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c4" aria-expanded="false" aria-controls="c4">
+                    Guardá los medicamentos correctamente
+                  </button>
+                </h3>
+                <div id="c4" class="accordion-collapse collapse" data-bs-parent="#acordeon-consejos">
+                  <div class="accordion-body">Mantenelos en su envase original, fuera del alcance de los niños y de acuerdo con las indicaciones de conservación.</div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="alert alert-info d-flex align-items-start gap-2 mt-4" role="note">
+              <svg class="icono mt-1" aria-hidden="true"><use href="#i-info"/></svg>
+              <div>Ante una reacción inesperada o una duda sobre un medicamento, suspendé la automedicación y consultá con un profesional de salud.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto-farmacia" class="seccion seccion-alt">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <h2 class="titulo-seccion">Estamos disponibles para atender tus consultas</h2>
+            <p>Contamos con variedad de medicamentos y productos de farmacia. También recibimos encargos y consultas para ayudarte a encontrar lo que necesitás.</p>
+          </div>
+          <div class="col-lg-7">
+            <form id="form-contacto" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nombre" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="nombre" required>
+                  <div class="invalid-feedback">Escribí tu nombre.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="correo" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="correo" required>
+                  <div class="invalid-feedback">Ingresá un correo válido.</div>
+                </div>
+                <div class="col-12">
+                  <label for="mensaje" class="form-label">Consulta</label>
+                  <textarea class="form-control" id="mensaje" rows="4" required></textarea>
+                  <div class="invalid-feedback">Indica tu consulta</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-sol">Enviar consulta</button>
+                </div>
+                <div class="col-12">
+                  <div id="exito" class="alert alert-success alert-dismissible fade show d-flex align-items-start gap-2 d-none mb-0" role="status">
+                    <svg class="icono mt-1" aria-hidden="true"><use href="#i-check"/></svg>
+                    <div>Gracias por escribir. Tu consulta quedó registrada.</div>
+                    <button type="button" class="btn-close" aria-label="Cerrar aviso" id="cerrar-exito"></button>
+                  </div>
+                  <div id="error" class="alert alert-danger d-flex align-items-start gap-2 d-none mb-0" role="alert">
+                    <svg class="icono mt-1" aria-hidden="true"><use href="#i-error"/></svg>
+                    <div>Revisá los campos marcados en rojo y volvé a enviar.</div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="py-4">
+    <div class="container">
+      <div class="row gy-2 align-items-center">
+        <p class="col-md-6 mb-0">
+          &copy; 2026 Farmacia Kuyen. Todos los derechos reservados<br>
+          <svg class="icono me-1" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contacto@farmaciakuyen.com">contacto@farmaciakuyen.com</a>
+        </p>
+        <nav class="col-md-6 text-md-end" aria-label="Enlaces del pie de página">
+          <a href="#inicio-farmacia" class="me-3">Inicio</a>
+          <a href="#categorias-medicamentos" class="me-3">Medicamentos</a>  
+          <a href="#productos-servicios" class="me-3">Productos y servicios</a>
+          <a href="#contacto-farmacia">Contacto</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!--JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Validación del formulario
+    const form = document.getElementById('form-contacto');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const exito = document.getElementById('exito');
+      const error = document.getElementById('error');
+      if (!form.checkValidity()) {
+        e.stopPropagation();
+        form.classList.add('was-validated');
+        exito.classList.add('d-none');
+        error.classList.remove('d-none');
+        return;
+      }
+      error.classList.add('d-none');
+      exito.classList.remove('d-none');
+      form.reset();
+      form.classList.remove('was-validated');
+    });
+
+    // Menu
+    document.querySelectorAll('#menu-principal .nav-link:not(.dropdown-toggle), #menu-principal .dropdown-item').forEach(function (link) {
+      link.addEventListener('click', function () {
+        const menu = document.getElementById('menu-principal');
+        if (menu.classList.contains('show')) {
+          bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+    });
+
+    // Botón de cerrar de la alerta 
+    document.getElementById('cerrar-exito').addEventListener('click', function () {
+      document.getElementById('exito').classList.add('d-none');
+    });
+  </script>
+</body>
+</html>
